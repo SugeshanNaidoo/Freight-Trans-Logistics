@@ -1,0 +1,16 @@
+{
+  "name": "ftl-website",
+  "version": "1.0.0",
+  "description": "Freight Trans Logistics (PTY) LTD — Company Website",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.14"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  }
+}

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — Freight Trans Logistics</title>
+  <meta name="description" content="Learn about Freight Trans Logistics — our story, mission, vision, values, and the founder behind South Africa's trusted logistics company."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .founder-card { background:var(--white); border-radius:var(--radius-xl); overflow:hidden; box-shadow:var(--shadow-xl); border:1px solid var(--grey-lt); display:grid; grid-template-columns:420px 1fr; }
+    .founder-photo { position:relative; overflow:hidden; min-height:520px; background:var(--navy); }
+    .founder-photo img { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; }
+    .founder-photo__overlay { position:absolute; bottom:0; left:0; right:0; padding:32px; background:linear-gradient(to top,rgba(10,20,30,0.9),transparent); }
+    .founder-photo__name { font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:var(--white); display:block; }
+    .founder-photo__title { font-family:var(--font-display); font-size:0.7rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); margin-top:4px; display:block; }
+    .founder-body { padding:60px 56px; display:flex; flex-direction:column; justify-content:center; }
+    .founder-body__role { font-family:var(--font-display); font-size:0.7rem; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--crimson); display:block; margin-bottom:8px; }
+    .founder-body h2 { color:var(--navy); margin-bottom:14px; font-size:2.2rem; font-weight:800; }
+    .founder-divider { width:40px; height:3px; background:linear-gradient(90deg,var(--crimson),var(--gold)); border-radius:3px; margin-bottom:26px; }
+    .founder-body p { margin-bottom:16px; }
+    .founder-stats { display:flex; gap:36px; margin-top:36px; padding-top:36px; border-top:1px solid var(--grey-lt); flex-wrap:wrap; }
+    .f-stat-num { display:block; font-family:var(--font-display); font-size:2rem; font-weight:800; color:var(--crimson); line-height:1; }
+    .f-stat-label { display:block; font-size:0.74rem; color:var(--grey-mid); letter-spacing:0.08em; text-transform:uppercase; margin-top:4px; }
+    .founder-contact-row { display:flex; align-items:center; gap:10px; margin-top:10px; }
+    .founder-contact-row svg { width:16px; height:16px; color:var(--crimson); flex-shrink:0; }
+    .founder-contact-row a { font-size:0.9rem; color:var(--grey-dk); transition:color var(--transition); }
+    .founder-contact-row a:hover { color:var(--crimson); }
+    @media(max-width:1024px) { .founder-card { grid-template-columns:1fr; } .founder-photo { min-height:360px; } .founder-body { padding:40px; } }
+    @media(max-width:768px) { .founder-body { padding:28px; } }
+  </style>
+</head>
+<body>
+
+<!-- ══ SHARED SVG DEFS (hidden) ══════════════════════════════ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="ico-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+  </symbol>
+  <symbol id="ico-warehouse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 9.5 12 3l9 6.5V21H3V9.5z"/><rect x="9" y="14" width="6" height="7"/><path d="M9 14h6"/>
+  </symbol>
+  <symbol id="ico-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+  </symbol>
+  <symbol id="ico-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 9.5 12 3l9 6.5V21H3V9.5z"/><path d="M9 21V12h6v9"/>
+  </symbol>
+  <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </symbol>
+  <symbol id="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+  </symbol>
+  <symbol id="ico-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91A16 16 0 0 0 15.09 16l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+  </symbol>
+  <symbol id="ico-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+  </symbol>
+  <symbol id="ico-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+  </symbol>
+  <symbol id="ico-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+  </symbol>
+  <symbol id="ico-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  </symbol>
+  <symbol id="ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="9 18 15 12 9 6"/>
+  </symbol>
+  <symbol id="ico-fb" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+  </symbol>
+  <symbol id="ico-li" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zm2-5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>
+  </symbol>
+  <symbol id="ico-tw" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+  </symbol>
+  <symbol id="ico-wa" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+  </symbol>
+  <symbol id="ico-ftl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+  </symbol>
+  <symbol id="ico-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+  </symbol>
+  <symbol id="ico-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+  </symbol>
+  <symbol id="ico-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+  </symbol>
+  <symbol id="ico-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 8C8 10 5.9 16.17 3.82 19.34A1 1 0 0 0 4.63 21C7 21 15 20 17 8z"/><path d="M3.82 19.34L12 16"/>
+  </symbol>
+  <symbol id="ico-hard-hat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a2 2 0 0 1 4 0v5"/><path d="M5.22 13a8 8 0 0 1 13.56 0"/>
+  </symbol>
+  <symbol id="ico-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+  </symbol>
+  <symbol id="ico-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+  </symbol>
+  <symbol id="ico-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+  </symbol>
+  <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="ico-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+  </symbol>
+  <symbol id="ico-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>
+  </symbol>
+</svg>
+
+<!-- ══ NAVBAR ════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo" aria-label="Freight Trans Logistics home">
+      <img src="FTL_Logo.png" alt="Freight Trans Logistics (PTY) LTD" class="navbar__logo-img"/>
+    </a>
+    <ul class="navbar__nav" id="navMenu" role="list">
+      <button class="nav-close" id="navClose" aria-label="Close menu">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="4" x2="14" y2="14"/><line x1="14" y1="4" x2="4" y2="14"/>
+        </svg>
+      </button>
+      <div class="nav-divider"></div>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active" aria-current="page">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="btn btn-primary navbar__cta">Get a Quote</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ NAV OVERLAY ══════════════════════════════════════════ -->
+<div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+<!-- ══ PAGE HEADER ═══════════════════════════════════════════ -->
+<header class="page-header" aria-label="Page header">
+  <div class="page-header__bg" role="presentation"></div>
+  <div class="container page-header__content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <svg width="11" height="11"><use href="#ico-chevron"/></svg>
+      <span aria-current="page">About Us</span>
+    </nav>
+    <h1>About Freight Trans Logistics</h1>
+    <p>Building trust across borders since 2013 — your cargo, our commitment.</p>
+  </div>
+</header>
+
+<!-- ══ OUR STORY ═════════════════════════════════════════════ -->
+<section class="section" aria-labelledby="story-h">
+  <div class="container">
+    <div class="grid-2">
+      <div>
+        <span class="eyebrow">Our Story</span>
+        <h2 class="section-title" id="story-h">From Humble Beginnings to Regional Leaders</h2>
+        <div class="divider"></div>
+        <p>Founded in 2013 by a small team with deep roots in South African transport and logistics, Freight Trans Logistics set out with a single ambition: to provide businesses of all sizes with logistics solutions that are both cost-effective and genuinely reliable.</p>
+        <p style="margin-top:16px;">Over more than a decade, we have grown from a local road freight operator into a full-service logistics partner, supporting national corporations, international companies entering the South African market, and individual clients requiring seamless relocation services.</p>
+        <p style="margin-top:16px;">Our national offices, coupled with a growing network of trusted associates, give us the reach and local expertise to handle anything — from a single groupage pallet to a major cross-border project involving specialist heavy transport.</p>
+        <a href="contact.html" class="btn btn-primary" style="margin-top:32px;">Work With Us <svg><use href="#ico-arrow"/></svg></a>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1519003300449-424ad0405076?w=800&q=80"
+             alt="Freight Trans Logistics flatbed truck carrying heavy industrial equipment"
+             style="border-radius:var(--radius-xl); height:480px; box-shadow:var(--shadow-xl);"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MISSION & VISION ══════════════════════════════════════ -->
+<section class="section section--alt" aria-labelledby="mv-h">
+  <div class="container">
+    <div class="centered" style="margin-bottom:8px;">
+      <span class="eyebrow" style="justify-content:center;">What Drives Us</span>
+      <h2 class="section-title" id="mv-h">Mission &amp; Vision</h2>
+      <div class="divider divider--center"></div>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-card mv-card--mission">
+        <div class="mv-bg-icon"><svg width="88" height="88"><use href="#ico-target"/></svg></div>
+        <span class="mv-label">Our Mission</span>
+        <h2>Total Quality. Every Shipment.</h2>
+        <p>To promote Total Quality Management across all operations and maintain our growth through steady investments in service expansion and innovation — while upholding health, safety and environmental responsibility throughout our organisation.</p>
+      </div>
+      <div class="mv-card mv-card--vision">
+        <div class="mv-bg-icon"><svg width="88" height="88"><use href="#ico-eye"/></svg></div>
+        <span class="mv-label">Our Vision</span>
+        <h2>Africa's Most Trusted Logistics Partner</h2>
+        <p>To be the best customer service team in our profession. We aim to develop and maintain a first-class infrastructure that ensures employee satisfaction — which drives customer loyalty, sustained profit growth, and an ever-improving company value.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VALUES ════════════════════════════════════════════════ -->
+<section class="section" aria-labelledby="values-h">
+  <div class="container">
+    <div class="centered" style="margin-bottom:56px;">
+      <span class="eyebrow" style="justify-content:center;">Our Values</span>
+      <h2 class="section-title" id="values-h">The Principles Behind Every Delivery</h2>
+      <div class="divider divider--center"></div>
+    </div>
+    <div class="grid-3">
+      <article class="value-card">
+        <div class="value-card__num" aria-hidden="true">01</div>
+        <div class="val-icon"><svg width="26" height="26"><use href="#ico-target"/></svg></div>
+        <h3>Quality Without Compromise</h3>
+        <p>Quality is not optional — it is a necessity. We employ Total Quality Management techniques to identify inefficiencies, eliminate waste and deliver excellence on every transaction.</p>
+      </article>
+      <article class="value-card">
+        <div class="value-card__num" aria-hidden="true">02</div>
+        <div class="val-icon"><svg width="26" height="26"><use href="#ico-users"/></svg></div>
+        <h3>Customer-First Commitment</h3>
+        <p>We learn your exact objectives — internal and external — and build our service plans around your needs, not ours. Your success is the true measure of our performance.</p>
+      </article>
+      <article class="value-card">
+        <div class="value-card__num" aria-hidden="true">03</div>
+        <div class="val-icon"><svg width="26" height="26"><use href="#ico-shield"/></svg></div>
+        <h3>Reliability &amp; Accountability</h3>
+        <p>Our team follows up and follows through on every transaction. You will always have a dedicated point of contact who takes ownership of your cargo from collection to delivery.</p>
+      </article>
+      <article class="value-card">
+        <div class="value-card__num" aria-hidden="true">04</div>
+        <div class="val-icon"><svg width="26" height="26"><use href="#ico-globe"/></svg></div>
+        <h3>Regional Expertise</h3>
+        <p>Navigating the complexities of cross-border logistics in sub-Saharan Africa requires inside knowledge and established relationships — both of which we have built over 12 years.</p>
+      </article>
+      <article class="value-card">
+        <div class="value-card__num" aria-hidden="true">05</div>
+        <div class="val-icon"><svg width="26" height="26"><use href="#ico-leaf"/></svg></div>
+        <h3>Sustainable Operations</h3>
+        <p>We are committed to reducing our environmental footprint through route optimisation, responsible fleet maintenance, and adherence to all environmental policies and regulations.</p>
+      </article>
+      <article class="value-card">
+        <div class="value-card__num" aria-hidden="true">06</div>
+        <div class="val-icon"><svg width="26" height="26"><use href="#ico-hard-hat"/></svg></div>
+        <h3>Safety First Culture</h3>
+        <p>The safety of our drivers, staff, clients and communities is non-negotiable. Rigorous protocols and regular training ensure every journey is executed with the utmost care.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OUR FOUNDER ═══════════════════════════════════════════ -->
+<section class="section section--alt" aria-labelledby="founder-h">
+  <div class="container">
+    <div class="centered" style="margin-bottom:56px;">
+      <span class="eyebrow" style="justify-content:center;">Leadership</span>
+      <h2 class="section-title" id="founder-h">Our Founder</h2>
+      <div class="divider divider--center"></div>
+    </div>
+    <div class="founder-card">
+      <div class="founder-photo">
+        <img src="Ritesh.JFIF" alt="Portrait of Ritesh Singh, Founder and Managing Director of Freight Trans Logistics"/>
+        <div class="founder-photo__overlay">
+          <span class="founder-photo__name">Ritesh Singh</span>
+          <span class="founder-photo__title">Founder &amp; Managing Director</span>
+        </div>
+      </div>
+      <div class="founder-body">
+        <span class="founder-body__role">Founder &amp; Managing Director</span>
+        <h2>Ritesh Singh</h2>
+        <div class="founder-divider"></div>
+        <p>With over 15 years of hands-on experience in the South African logistics sector, Ritesh Singh founded Freight Trans Logistics in 2013 on a straightforward premise: that businesses deserve a logistics partner who genuinely understands their needs and delivers on every promise.</p>
+        <p>Under his leadership, FTL has grown from a small Johannesburg road freight operator into a respected full-service logistics company with offices in Gauteng and KwaZulu-Natal, serving clients across more than five countries in sub-Saharan Africa.</p>
+        <p>Ritesh personally champions Total Quality Management across all operations and remains actively involved in complex project logistics — ensuring that the company's high standards are upheld at every level of the business.</p>
+        <div class="founder-stats">
+          <div>
+            <span class="f-stat-num">12+</span>
+            <span class="f-stat-label">Years Founded</span>
+          </div>
+          <div>
+            <span class="f-stat-num">5+</span>
+            <span class="f-stat-label">Countries Served</span>
+          </div>
+          <div>
+            <span class="f-stat-num">500+</span>
+            <span class="f-stat-label">Monthly Shipments</span>
+          </div>
+        </div>
+        <div style="margin-top:28px;">
+          <div class="founder-contact-row">
+            <svg><use href="#ico-mail"/></svg>
+            <a href="mailto:ritesh@freighttrans.co.za">ritesh@freighttrans.co.za</a>
+          </div>
+          <div class="founder-contact-row">
+            <svg><use href="#ico-phone"/></svg>
+            <a href="tel:+27664784067">+27 66 478 4067</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TIMELINE ═══════════════════════════════════════════════ -->
+<section class="section" aria-labelledby="timeline-h">
+  <div class="container">
+    <div class="grid-2" style="gap:88px; align-items:start;">
+      <div>
+        <span class="eyebrow">Our Journey</span>
+        <h2 class="section-title" id="timeline-h">Milestones That Define Us</h2>
+        <div class="divider"></div>
+        <p>Every year has brought new challenges and new achievements. Here is a snapshot of the key moments that have shaped Freight Trans Logistics into the company it is today.</p>
+        <div class="timeline" style="margin-top:36px;">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2013</div>
+            <h4>Founded in Johannesburg</h4>
+            <p>FTL officially registered and launches with a small fleet focused on road freight in Gauteng.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2015</div>
+            <h4>Cross-Border Operations Begin</h4>
+            <p>Expansion into Zimbabwe, Botswana and Mozambique, establishing multimodal transportation routes.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2017</div>
+            <h4>KwaZulu-Natal Office Opens</h4>
+            <p>The Mt Edgecombe office and warehouse open, strengthening presence at South Africa's busiest port.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2019</div>
+            <h4>Project Logistics Division Launched</h4>
+            <p>A dedicated project logistics team established to handle oversized and heavy-lift cargo requirements.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2022</div>
+            <h4>Fleet Expansion &amp; Tech Upgrade</h4>
+            <p>Fleet grows with new UD Trucks GWE 440 units and GPS fleet-tracking deployed across all vehicles.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2025</div>
+            <h4>Preferred Partner Status</h4>
+            <p>FTL recognised as a preferred logistics supplier by multiple international companies in South Africa.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80"
+             alt="Fleet of Freight Trans Logistics trucks at a depot"
+             style="border-radius:var(--radius-xl); height:680px; box-shadow:var(--shadow-xl);"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COVERAGE ═══════════════════════════════════════════════ -->
+<section class="section section--dark" aria-labelledby="coverage-h">
+  <div class="container">
+    <div class="grid-2">
+      <div>
+        <span class="eyebrow">Our Reach</span>
+        <h2 class="section-title" id="coverage-h" style="color:var(--white);">Serving South Africa &amp; Beyond</h2>
+        <div class="divider"></div>
+        <p>With tried-and-proven multimodal transportation routes, we move cargo reliably across the SADC region and beyond — whatever your timeframe demands.</p>
+        <div class="coverage-tags" aria-label="Countries served" style="margin-top:28px;">
+          <span class="ctag">South Africa</span><span class="ctag">Zimbabwe</span>
+          <span class="ctag">Botswana</span><span class="ctag">Mozambique</span>
+          <span class="ctag">Namibia</span><span class="ctag">Zambia</span>
+          <span class="ctag">Malawi</span><span class="ctag">Eswatini</span>
+          <span class="ctag">Lesotho</span><span class="ctag">Tanzania</span>
+        </div>
+        <a href="contact.html" class="btn btn-gold" style="margin-top:40px;">Enquire About Your Route <svg><use href="#ico-arrow"/></svg></a>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px; justify-content:center;">
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.09); border-radius:var(--radius-lg); padding:28px; display:flex; gap:16px; align-items:flex-start;">
+          <div style="width:40px; height:40px; background:rgba(192,39,45,0.2); border-radius:var(--radius); display:grid; place-items:center; flex-shrink:0;">
+            <svg width="20" height="20" style="color:var(--crimson);"><use href="#ico-pin"/></svg>
+          </div>
+          <div>
+            <strong style="color:var(--white); font-family:var(--font-display); font-size:1rem; display:block; margin-bottom:4px;">Sandton, Johannesburg</strong>
+            <span style="font-size:0.88rem; color:rgba(255,255,255,0.5);">Unit 19, SS Cedar Tree Office Park, 71 Cedar Avenue, Fourways Gardens</span>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.09); border-radius:var(--radius-lg); padding:28px; display:flex; gap:16px; align-items:flex-start;">
+          <div style="width:40px; height:40px; background:rgba(232,160,32,0.12); border-radius:var(--radius); display:grid; place-items:center; flex-shrink:0;">
+            <svg width="20" height="20" style="color:var(--gold);"><use href="#ico-pin"/></svg>
+          </div>
+          <div>
+            <strong style="color:var(--white); font-family:var(--font-display); font-size:1rem; display:block; margin-bottom:4px;">Mt Edgecombe, Durban</strong>
+            <span style="font-size:0.88rem; color:rgba(255,255,255,0.5);">28 Siphosethu Road, Unit 4, Block 4, Kingfisher Office Park</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ════════════════════════════════════════════ -->
+<section class="cta-banner" aria-label="Call to action">
+  <div class="container">
+    <div class="cta-banner__inner">
+      <div>
+        <h2>Let's Build a Logistics Partnership</h2>
+        <p>Whether it's your first shipment or your thousandth, we'll design a solution that works for your business.</p>
+      </div>
+      <div class="cta-banner__actions">
+        <a href="contact.html" class="btn btn-primary">Contact Us Today <svg><use href="#ico-arrow"/></svg></a>
+        <a href="services.html" class="btn btn-secondary">View Our Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════ -->
+<footer class="footer" aria-label="Site footer">
+  <div class="container">
+    <div class="footer__grid">
+            <div class="footer__brand">
+        <div class="footer__brand-logo">
+          <img src="FTL_Logo.png" alt="Freight Trans Logistics (PTY) LTD" class="footer__logo-img"/>
+        </div>
+        <p>Delivering cost-effective logistics, project freight and relocation solutions across South Africa and neighbouring countries since 2013.</p>
+        <div class="social-links" aria-label="Social media">
+          <a href="#" class="social-link" aria-label="Facebook"><svg width="16" height="16"><use href="#ico-fb"/></svg></a>
+          <a href="#" class="social-link" aria-label="LinkedIn"><svg width="16" height="16"><use href="#ico-li"/></svg></a>
+          <a href="#" class="social-link" aria-label="Twitter"><svg width="16" height="16"><use href="#ico-tw"/></svg></a>
+          <a href="https://wa.me/27664784067" class="social-link" aria-label="WhatsApp"><svg width="16" height="16"><use href="#ico-wa"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer__links">
+          <li><a href="index.html"><svg width="11" height="11"><use href="#ico-chevron"/></svg>Home</a></li>
+          <li><a href="about.html"><svg width="11" height="11"><use href="#ico-chevron"/></svg>About Us</a></li>
+          <li><a href="services.html"><svg width="11" height="11"><use href="#ico-chevron"/></svg>Services</a></li>
+          <li><a href="contact.html"><svg width="11" height="11"><use href="#ico-chevron"/></svg>Contact Us</a></li>
+          <li><a href="contact.html"><svg width="11" height="11"><use href="#ico-chevron"/></svg>Get a Quote</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our Services</h4>
+        <ul class="footer__links">
+          <li><a href="services.html#road-freight"><svg width="11" height="11"><use href="#ico-chevron"/></svg>Road Freight</a></li>
+          <li><a href="services.html#warehousing"><svg width="11" height="11"><use href="#ico-chevron"/></svg>Warehousing</a></li>
+          <li><a href="services.html#project-logistics"><svg width="11" height="11"><use href="#ico-chevron"/></svg>Project Logistics</a></li>
+          <li><a href="services.html#relocation"><svg width="11" height="11"><use href="#ico-chevron"/></svg>Relocation Management</a></li>
+          <li><a href="services.html#packing"><svg width="11" height="11"><use href="#ico-chevron"/></svg>Packing &amp; Crating</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Info</h4>
+        <div class="footer__contact-row">
+          <svg width="15" height="15"><use href="#ico-pin"/></svg>
+          <span>Unit 19, SS Cedar Tree Office Park, 71 Cedar Ave, Fourways, Sandton</span>
+        </div>
+        <div class="footer__contact-row">
+          <svg width="15" height="15"><use href="#ico-pin"/></svg>
+          <span>28 Siphosethu Rd, Unit 4, Kingfisher Office Park, Mt Edgecombe</span>
+        </div>
+        <div class="footer__contact-row">
+          <svg width="15" height="15"><use href="#ico-phone"/></svg>
+          <a href="tel:0860018017">086 001 8017</a>
+        </div>
+        <div class="footer__contact-row">
+          <svg width="15" height="15"><use href="#ico-mail"/></svg>
+          <a href="mailto:operations@freighttrans.co.za">operations@freighttrans.co.za</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2025 Freight Trans Logistics (PTY) LTD. All rights reserved. Reg No. XXXX/XXXXXX/07</p>
+      <p>Designed By <a href="#">Alba Designs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var navbar    = document.getElementById('navbar');
+  var hamburger = document.getElementById('hamburger');
+  var navMenu   = document.getElementById('navMenu');
+  var overlay   = document.getElementById('navOverlay');
+  var closeBtn  = document.getElementById('navClose');
+  var scrollY   = 0;
+
+  function lockScroll() {
+    scrollY = window.scrollY;
+    document.body.style.overflow  = 'hidden';
+    document.body.style.position  = 'fixed';
+    document.body.style.top       = '-' + scrollY + 'px';
+    document.body.style.width     = '100%';
+  }
+  function unlockScroll() {
+    document.body.style.overflow  = '';
+    document.body.style.position  = '';
+    document.body.style.top       = '';
+    document.body.style.width     = '';
+    window.scrollTo(0, scrollY);
+  }
+
+  function openMenu() {
+    navMenu.classList.add('open');
+    overlay.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    overlay.setAttribute('aria-hidden', 'false');
+    lockScroll();
+  }
+  function closeMenu() {
+    navMenu.classList.remove('open');
+    overlay.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    overlay.setAttribute('aria-hidden', 'true');
+    unlockScroll();
+  }
+
+  hamburger.addEventListener('click', function () {
+    navMenu.classList.contains('open') ? closeMenu() : openMenu();
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+  overlay.addEventListener('click', closeMenu);
+
+  // Close on link click inside nav
+  navMenu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') closeMenu();
+  });
+
+  // Navbar scroll shadow
+  function onScroll() {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Escape key closes menu
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeMenu();
+  });
+})();
+</script>
+</script>
+</body>
+</html>
