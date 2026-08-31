@@ -3,7 +3,8 @@
    Palette: Navy #1A2636 | Crimson #C0272D | Gold #E8A020
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&display=swap');
+/* Fonts are loaded via <link> tags in each page's <head> — using @import here
+   would delay the font request until this file had been fetched and parsed. */
 
 /* ── Reset & Base ──────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -459,7 +460,9 @@ p  { color: var(--grey-dk); max-width: 66ch; line-height: 1.82; }
 .feature-bar { background: var(--crimson); }
 .feature-bar__inner {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  /* Column count follows the number of items, so removing or adding a
+     service never leaves an empty column. */
+  grid-template-columns: repeat(3, 1fr);
   max-width: var(--container);
   margin: 0 auto;
   padding: 0 clamp(16px,4vw,28px);
@@ -467,13 +470,26 @@ p  { color: var(--grey-dk); max-width: 66ch; line-height: 1.82; }
 .feature-item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 24px 20px;
-  border-right: 1px solid rgba(255,255,255,0.14);
+  gap: 16px;
+  padding: 26px 28px;
+  position: relative;
   transition: background var(--transition);
 }
+/* Align the first item flush with the container edge so the bar reads as a
+   row rather than three floating blocks. */
 .feature-item:first-child { padding-left: 0; }
-.feature-item:last-child  { border-right: none; }
+/* Divider drawn as a pseudo-element so it never appears on a row's first
+   item, whatever the column count resolves to at a given width. */
+.feature-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  height: 56%;
+  width: 1px;
+  background: rgba(255,255,255,0.22);
+}
+.feature-item:first-child::before { display: none; }
 .feature-item:hover { background: rgba(0,0,0,0.1); }
 .feature-item > svg { width: 24px; height: 24px; color: rgba(255,255,255,0.9); flex-shrink: 0; }
 .feature-item__text strong {
@@ -486,6 +502,14 @@ p  { color: var(--grey-dk); max-width: 66ch; line-height: 1.82; }
   text-transform: uppercase;
 }
 .feature-item__text span { font-size: 0.74rem; color: rgba(255,255,255,0.65); }
+
+/* Stack the bar only once three columns genuinely stop fitting. */
+@media (max-width: 760px) {
+  .feature-bar__inner { grid-template-columns: 1fr; }
+  .feature-item { justify-content: flex-start; padding: 18px 4px; }
+  .feature-item::before { display: none; }
+  .feature-item + .feature-item { border-top: 1px solid rgba(255,255,255,0.16); }
+}
 
 /* ── About Intro ─────────────────────────────────────────────── */
 .about-visual {
@@ -956,11 +980,6 @@ p  { color: var(--grey-dk); max-width: 66ch; line-height: 1.82; }
 .contact-info-item span, .contact-info-item a { font-size: 0.88rem; color: var(--grey-dk); display: block; }
 .contact-info-item a:hover { color: var(--crimson); }
 
-.hours-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-.hours-table td { padding: 11px 0; border-bottom: 1px solid var(--grey-lt); font-size: 0.88rem; }
-.hours-table tr:last-child td { border-bottom: none; }
-.hours-table .day { color: var(--navy); font-weight: 600; }
-.hours-table .time { text-align: right; color: var(--grey-dk); }
 
 .form-card {
   background: var(--white);
@@ -1149,11 +1168,6 @@ textarea { min-height: 130px; resize: vertical; }
 
 /* ── Tablet portrait: 900px ───────────────────────────────── */
 @media (max-width: 900px) {
-  .feature-bar__inner { grid-template-columns: repeat(2,1fr); }
-  .feature-item:nth-child(1),
-  .feature-item:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,0.12); }
-  .feature-item:nth-child(2) { border-right: none; }
-  .feature-item:nth-child(3) { padding-left: 0; }
 
   .mv-grid { grid-template-columns: 1fr; }
   .why-grid { grid-template-columns: 1fr; }
@@ -1278,13 +1292,8 @@ textarea { min-height: 130px; resize: vertical; }
   .hero__actions { flex-direction: column; }
   .hero__actions .btn { width: 100%; justify-content: center; }
 
-  .feature-bar__inner { grid-template-columns: 1fr; }
-  .feature-item {
-    padding: 18px 0 !important;
-    border-right: none !important;
-    border-bottom: 1px solid rgba(255,255,255,0.12);
-  }
-  .feature-item:last-child { border-bottom: none; }
+  .feature-item { padding: 16px 0; }
+  .feature-item > svg { width: 20px; height: 20px; }
 
   .stats-band__inner { grid-template-columns: 1fr 1fr; }
   .stat-cell { padding: 30px 16px; }
@@ -1317,4 +1326,131 @@ textarea { min-height: 130px; resize: vertical; }
   .hero h1 { font-size: 1.75rem; }
   .btn     { padding: 11px 18px; font-size: 0.8rem; }
   .navbar__logo-img { height: 36px; }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   Fleet carousel  (services.html — Road Freight & Distribution)
+   Sits inside .svc-img-wrap, which already supplies the rounded
+   corners, shadow and clamped height.
+   ════════════════════════════════════════════════════════════════ */
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.carousel { position: relative; background: var(--navy); }
+.carousel:focus-visible { outline: 3px solid var(--crimson); outline-offset: 3px; }
+
+.carousel__track { position: absolute; inset: 0; }
+
+.carousel__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.7s ease;
+}
+.carousel__slide.is-active { opacity: 1; visibility: visible; }
+.carousel__slide img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Prev / next ─────────────────────────────────────────────── */
+.carousel__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px; height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(15, 26, 38, 0.55);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s ease, background 0.3s ease;
+  z-index: 3;
+}
+.carousel:hover .carousel__nav,
+.carousel:focus-within .carousel__nav { opacity: 1; }
+.carousel__nav:hover  { background: var(--crimson); }
+.carousel__nav:focus-visible { opacity: 1; outline: 2px solid #fff; outline-offset: 2px; }
+
+.carousel__nav[data-dir="prev"] { left: 14px; }
+.carousel__nav[data-dir="next"] { right: 14px; }
+.carousel__nav[data-dir="prev"] svg { transform: rotate(180deg); }
+
+/* ── Dots ────────────────────────────────────────────────────── */
+.carousel__dots {
+  position: absolute;
+  bottom: 16px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 100px;
+  background: rgba(15, 26, 38, 0.42);
+  backdrop-filter: blur(6px);
+  z-index: 3;
+}
+.carousel__dots button {
+  width: 8px; height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: background 0.3s ease, width 0.3s ease;
+}
+.carousel__dots button:hover { background: rgba(255, 255, 255, 0.8); }
+.carousel__dots button.is-active { background: var(--crimson); width: 22px; border-radius: 100px; }
+.carousel__dots button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Keep the "Road Freight" tag above the slides */
+.carousel .svc-img-tag { z-index: 3; }
+
+/* Touch devices have no hover — keep the arrows visible */
+@media (hover: none) {
+  .carousel__nav { opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .carousel__nav { width: 34px; height: 34px; }
+  .carousel__nav[data-dir="prev"] { left: 8px; }
+  .carousel__nav[data-dir="next"] { right: 8px; }
+}
+
+/* Respect reduced-motion: JS stops autoplay, CSS drops the fade */
+@media (prefers-reduced-motion: reduce) {
+  .carousel__slide { transition: none; }
+}
+
+/* ── Contact form: inline error + spam honeypot ─────────────── */
+.form-error {
+  display: none;
+  background: #fdf0f0;
+  border: 1.5px solid #e88b8b;
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  color: #a32020;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+/* Visually and functionally hidden, but still reachable by bots
+   that parse the DOM — do not swap this for display:none, some
+   crawlers skip those fields. */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
 }

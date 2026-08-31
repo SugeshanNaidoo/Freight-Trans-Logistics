@@ -22,6 +22,15 @@
 
 const nodemailer = require('nodemailer');
 
+// Maps the <select> values on contact.html to human-readable labels
+const SERVICE_LABELS = {
+  'road-freight':      'Road Freight',
+  'warehousing':       'Warehousing & Storage',
+  'project-logistics': 'Project Logistics',
+  'packing':           'Packing & Crating',
+  'other':             'Other / Not Sure',
+};
+
 // ── helpers ──────────────────────────────────────────────────────────────────
 
 function sanitise(str, maxLen = 500) {
@@ -127,7 +136,7 @@ function buildAutoReplyHtml(firstName) {
     </div>
     <div style="padding:36px 40px;">
       <h2 style="font-size:1.4rem;color:#1A2636;margin:0 0 16px;font-weight:800;">Thanks for getting in touch, ${firstName}!</h2>
-      <p style="color:#475569;line-height:1.78;margin:0 0 16px;">We've received your enquiry and one of our logistics consultants will get back to you <strong>within 24 business hours</strong>.</p>
+      <p style="color:#475569;line-height:1.78;margin:0 0 16px;">We've received your enquiry and one of our logistics consultants will get back to you <strong>as soon as possible</strong>.</p>
       <p style="color:#475569;line-height:1.78;margin:0 0 28px;">If you have an urgent requirement, please don't hesitate to reach us directly:</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         <a href="tel:0860018017" style="display:inline-block;background:#C0272D;color:#fff;padding:12px 24px;border-radius:8px;font-weight:700;font-size:0.85rem;letter-spacing:0.06em;text-decoration:none;text-transform:uppercase;">📞 086 001 8017</a>
@@ -145,8 +154,15 @@ function buildAutoReplyHtml(firstName) {
 // ── handler ───────────────────────────────────────────────────────────────────
 
 module.exports = async function handler(req, res) {
-  // CORS preflight
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  // Only allow this endpoint to be called from our own site.
+  // ALLOWED_ORIGIN can be overridden per-environment in the Vercel dashboard.
+  const allowedOrigin = process.env.ALLOWED_ORIGIN || 'https://www.freighttrans.co.za';
+  const origin = req.headers.origin;
+
+  if (origin === allowedOrigin) {
+    res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+  }
+  res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
@@ -170,9 +186,15 @@ module.exports = async function handler(req, res) {
     email:     sanitise(body.email,     120),
     phone:     sanitise(body.phone,     40),
     company:   sanitise(body.company,   120),
-    service:   sanitise(body.service,   80),
+    service:   SERVICE_LABELS[sanitise(body.service, 80)] || sanitise(body.service, 80),
     message:   sanitise(body.message,   2000),
   };
+
+  // Honeypot — a real person never fills in the hidden "website" field.
+  // Return 200 so bots can't tell they were rejected.
+  if (typeof body.website === 'string' && body.website.trim() !== '') {
+    return res.status(200).json({ ok: true });
+  }
 
   if (!data.firstName || !data.email || !data.message) {
     return res.status(400).json({ ok: false, error: 'Missing required fields: firstName, email, message' });
@@ -204,7 +226,9 @@ module.exports = async function handler(req, res) {
     port:   parseInt(SMTP_PORT || '465', 10),
     secure: SMTP_SECURE !== 'false',          // true for 465, false for 587
     auth:   { user: SMTP_USER, pass: SMTP_PASS },
-    tls:    { rejectUnauthorized: false },    // some hosts need this
+    // Certificate verification stays ON. Only set SMTP_ALLOW_SELF_SIGNED=true
+    // if your mail host genuinely uses a self-signed certificate.
+    tls:    { rejectUnauthorized: process.env.SMTP_ALLOW_SELF_SIGNED !== 'true' },
   });
 
   // ── Send notification to FTL ──────────────────────────────────────────────
@@ -225,7 +249,7 @@ module.exports = async function handler(req, res) {
         to:      `${data.firstName} ${data.lastName} <${data.email}>`.trim(),
         subject: `We've received your enquiry — Freight Trans Logistics`,
         html:    buildAutoReplyHtml(data.firstName),
-        text:    `Hi ${data.firstName},\n\nThank you for contacting Freight Trans Logistics. We'll respond within 24 business hours.\n\nUrgent? Call us: 086 001 8017 or WhatsApp: +27 66 478 4067\n\nBest regards,\nFreight Trans Logistics (PTY) LTD`,
+        text:    `Hi ${data.firstName},\n\nThank you for contacting Freight Trans Logistics. We'll get back to you as soon as possible.\n\nUrgent? Call us: 086 001 8017 or WhatsApp: +27 66 478 4067\n\nBest regards,\nFreight Trans Logistics (PTY) LTD`,
       });
     } catch (autoReplyErr) {
       // Auto-reply failure is non-fatal — log but don't fail the request

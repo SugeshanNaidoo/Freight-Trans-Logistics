@@ -1,0 +1,14 @@
+{
+  "name": "Freight Trans Logistics (PTY) LTD",
+  "short_name": "FTL",
+  "description": "Road freight, warehousing and project logistics across South Africa.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F1A26",
+  "theme_color": "#0F1A26",
+  "icons": [
+    { "src": "/imgs/favicon-32.png",  "sizes": "32x32",   "type": "image/png" },
+    { "src": "/imgs/favicon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/imgs/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
