@@ -155,12 +155,28 @@ function buildAutoReplyHtml(firstName) {
 
 module.exports = async function handler(req, res) {
   // Only allow this endpoint to be called from our own site.
-  // ALLOWED_ORIGIN can be overridden per-environment in the Vercel dashboard.
-  const allowedOrigin = process.env.ALLOWED_ORIGIN || 'https://www.freighttrans.co.za';
+  // ALLOWED_ORIGIN accepts a comma-separated list and overrides the defaults
+  // below; set it in the Vercel dashboard if the domain ever changes.
+  const allowedOrigins = (process.env.ALLOWED_ORIGIN
+    ? process.env.ALLOWED_ORIGIN.split(',')
+    : [
+        'https://freighttranslogistics.co.za',
+        'https://www.freighttranslogistics.co.za',
+      ]
+  ).map(o => o.trim()).filter(Boolean);
+
   const origin = req.headers.origin;
 
-  if (origin === allowedOrigin) {
-    res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+  // Whichever of apex/www the site ends up served from will match, and Vercel
+  // preview deployments (*.vercel.app) are allowed so the form is testable
+  // before the domain is pointed.
+  const isAllowed = !!origin && (
+    allowedOrigins.includes(origin) ||
+    /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin)
+  );
+
+  if (isAllowed) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
   }
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');

@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://www.freighttrans.co.za/sitemap.xml
+Sitemap: https://freighttranslogistics.co.za/sitemap.xml
